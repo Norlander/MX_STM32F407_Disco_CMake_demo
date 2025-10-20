@@ -18,7 +18,10 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "FreeRTOS.h"
 #include "cmsis_os.h"
+#include "stm32f4xx_hal_gpio.h"
+#include <stdint.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -244,6 +247,19 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+/**
+  * @brief  EXTI line detection callbacks.
+  * @param  GPIO_Pin Specifies the pins connected EXTI line
+  * @retval None
+  */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+  BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+  if(GPIO_Pin == GPIO_PIN_0)
+  {
+    xTaskNotifyFromISR( buttonThreadHandle, 1, eNoAction, &xHigherPriorityTaskWoken );
+  }
+}
 
 /* USER CODE END 4 */
 
@@ -257,6 +273,7 @@ static void MX_GPIO_Init(void)
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
+  (void)argument;
   /* Infinite loop */
   for(;;)
   {
@@ -278,13 +295,18 @@ void StartDefaultTask(void *argument)
 void buttonTask(void *argument)
 {
   /* USER CODE BEGIN buttonTask */
+  (void)argument;
   /* Infinite loop */
   for(;;)
   {
-    osDelay(1000);
+    // Task is being notified from EXTI0 through the GPIO A Pin0 (USER button)
+    xTaskNotifyWait(0x0, 0xffffffff, 0, portMAX_DELAY);
 
-    /* Blink ??? LED */
+    // Blink LED 50ms for 0.5s (10 times)
+    for(int i=0; i<10; i++) {
     HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
+    vTaskDelay(pdMS_TO_TICKS(50)); // non-blocking sleep
+    }
   }
   /* USER CODE END buttonTask */
 }

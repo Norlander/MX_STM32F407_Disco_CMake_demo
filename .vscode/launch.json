@@ -20,8 +20,12 @@
             ],
             "serverRtos": {
                 "enabled": true,
-                "port": "60000",
+                "port": "50000",
                 "driver": "freertos"
+            },
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": "10"
             }
         }
     ]
