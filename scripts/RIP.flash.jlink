@@ -1,0 +1,4 @@
+connect
+loadfile /Users/mattias/dev/code_projects/MX_STM32F407_Disco_CMake_demo/build/Debug/MX_STM32F407_Disco_CMake_demo.elf
+r
+q

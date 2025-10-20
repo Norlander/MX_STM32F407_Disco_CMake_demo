@@ -281,7 +281,7 @@ void buttonTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    osDelay(200);
+    osDelay(1000);
 
     /* Blink ??? LED */
     HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);

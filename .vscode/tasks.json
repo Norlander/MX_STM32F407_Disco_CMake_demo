@@ -1,0 +1,23 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ST-LINK - STM32F4-Disco flash + reset",
+            "type": "shell",
+            // Performs re-build of the "Debug" preset and flashes the "Debug" elf-file to target
+            // How to dynamically resolve the currently active  build preset?
+            "command": "cube-cmake --build --preset Debug && cube programmer --connect port=swd -d ${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1} -hardRst",
+            "problemMatcher": []
+        }/* ,
+        {
+            "label": "SEGGER RPI LAN - STM32F4-Disco flash + reset",
+            "type": "shell",
+            // Performs re-build of the "Debug" preset and flashes the "Debug" elf-file to target
+            // How to dynamically resolve the currently active  build preset?
+            "command": "cube-cmake --build --preset Debug && JLinkExe -CommandFile flash.jlink -IP <RASPBERRY_PI_IP> -Port 2331",
+            "problemMatcher": []
+        } */
+    ]
+}
