@@ -69,7 +69,8 @@ void StartDefaultTask(void *argument);
 void buttonTask(void *argument);
 
 /* USER CODE BEGIN PFP */
-
+extern void btnSuspendUntilNotify(void);
+extern void btnBlink(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -247,19 +248,6 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-/**
-  * @brief  EXTI line detection callbacks.
-  * @param  GPIO_Pin Specifies the pins connected EXTI line
-  * @retval None
-  */
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
-{
-  BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-  if(GPIO_Pin == GPIO_PIN_0)
-  {
-    xTaskNotifyFromISR( buttonThreadHandle, 1, eNoAction, &xHigherPriorityTaskWoken );
-  }
-}
 
 /* USER CODE END 4 */
 
@@ -299,14 +287,13 @@ void buttonTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    // Task is being notified from EXTI0 through the GPIO A Pin0 (USER button)
-    xTaskNotifyWait(0x0, 0xffffffff, 0, portMAX_DELAY);
-
-    // Blink LED 50ms for 0.5s (10 times)
-    for(int i=0; i<10; i++) {
-    HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
-    vTaskDelay(pdMS_TO_TICKS(50)); // non-blocking sleep
-    }
+    
+    // Task suspended until notified through USER button EXTI
+    btnSuspendUntilNotify();
+    
+    // Call the non-blocking LED Blink function
+    btnBlink();
+    
   }
   /* USER CODE END buttonTask */
 }
