@@ -1,9 +1,14 @@
 # Instruction for how to run this STM32CubeIDE for VS Code demo project
 
 ## Real agenda
-- Start from CubeMX
-- Import the project
-- Show 
+- Start from CubeMX F4-Disco...
+- Import the project in VS Code... Under-the-hood discovery process.
+- Setup process available to help users setup the environment in case of their own CMake code base.
+- Quickly show Compile of the project
+- Quickly show debug of the project...
+- Show a Git check-out
+  - Fake that tools are missing... Remove ninja or something...
+  - Show the resolution of tool dependencies... cube bundle install --project --yes
 
 ## Agenda
 - Project creation / import
