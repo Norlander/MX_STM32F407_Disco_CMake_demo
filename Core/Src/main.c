@@ -71,6 +71,7 @@ void buttonTask(void *argument);
 /* USER CODE BEGIN PFP */
 extern void btnSuspendUntilNotify(void);
 extern void btnBlink(void);
+extern void btnInitDebounceTimer(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -142,7 +143,7 @@ int main(void)
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
-  /* add events, ... */
+  void btnInitDebounceTimer(void);
   /* USER CODE END RTOS_EVENTS */
 
   /* Start scheduler */

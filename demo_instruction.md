@@ -1,5 +1,10 @@
 # Instruction for how to run this STM32CubeIDE for VS Code demo project
 
+## Real agenda
+- Start from CubeMX
+- Import the project
+- Show 
+
 ## Agenda
 - Project creation / import
 - Building
@@ -59,7 +64,9 @@
 - Remote debug
 
 
-Issues I encounter: 
+
+
+## Issues I encountered during this prep journey: 
 - build] /Users/mattias/Library/Application Support/stm32cube/bundles/gnu-tools-for-stm32/13.3.1+st.9/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: MX_STM32F407_Disco_CMake_demo.elf has a LOAD segment with RWX permissions
 - RTOS proxy error management is not caught well by DAP (in my case due to port 60000 not available on my Mac):
     > RTOS proxy: Loading RTOS driver... RTOS proxy: FreeRTOS
@@ -85,4 +92,13 @@ Issues I encounter:
         }
       ]
     },
--
+- clangd indexing is not working perfect... Especially visible when trying auto-complete on FreeRTOS API functions:
+    - xTimerStartFromISR <-- No suggestions. Broken link to declaration/definition...
+    - Same for some other kernel objects. But not all.
+
+- Why can I not set more than 3x breakpoints on my F4 discovery?
+- What is need to install the cube-wrapper on path?
+    - Right now I cannot use tasks.json concept in VS Code to call any part of the CLI toolbox since cube wrapper is not on PATH on the system. Only in VS Code terminal.
+- Why can I not interact in the Debug console with GDB properly?
+  - I can run an expression like 3+5 --> 8
+  - I cannot run a command like "info b", "c", "h", ... all commands return "Error: could not evaluate expression"

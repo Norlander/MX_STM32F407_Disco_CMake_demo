@@ -1,23 +1,21 @@
 {
-    // See https://go.microsoft.com/fwlink/?LinkId=733558
-    // for the documentation about the tasks.json format
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "ST-LINK - STM32F4-Disco flash + reset",
-            "type": "shell",
-            // Performs re-build of the "Debug" preset and flashes the "Debug" elf-file to target
-            // How to dynamically resolve the currently active  build preset?
-            "command": "cube-cmake --build --preset Debug && cube programmer --connect port=swd -d ${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1} -hardRst",
-            "problemMatcher": []
-        }/* ,
-        {
-            "label": "SEGGER RPI LAN - STM32F4-Disco flash + reset",
-            "type": "shell",
-            // Performs re-build of the "Debug" preset and flashes the "Debug" elf-file to target
-            // How to dynamically resolve the currently active  build preset?
-            "command": "cube-cmake --build --preset Debug && JLinkExe -CommandFile flash.jlink -IP <RASPBERRY_PI_IP> -Port 2331",
-            "problemMatcher": []
-        } */
-    ]
+  // See https://go.microsoft.com/fwlink/?LinkId=733558
+  // for the documentation about the tasks.json format
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Flash+Reset STM32F4 LOCAL (via ST-Link)",
+      "type": "shell",
+      // Performs re-build of the "Debug" preset and flashes the "Debug" elf-file to target
+      "command": "cube-cmake --build --preset Debug && cube programmer --connect port=swd -d ${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1} -hardRst",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash+Reset STM32F4 REMOTE (via J-Link on RPi)",
+      "type": "shell",
+      // Performs re-build of the "Debug" preset and flashes the "Debug" elf-file to target
+      "command": "cube-cmake --build --preset Debug && ./scripts/rpi_segger_flash_reset.sh build/Debug/MX_STM32F407_Disco_CMake_demo.elf 192.168.50.123 2336",
+      "problemMatcher": [],
+    }
+  ]
 }
